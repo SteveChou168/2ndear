@@ -67,7 +67,7 @@
   function look(raw) {
     const w = raw.toLowerCase().replace(/^[^a-z]+|[^a-z]+$/g, ''), d = D.words[w];
     if (!d) return sheet('<p>' + esc(T.noWord.replace('{w}', w || raw)) + '</p>', w);
-    sheet('<h4 lang="en">' + esc(d[0]) + '</h4><p class="ipa">/' + esc(d[1]) + '/ ' + esc(d[2]) + '</p><p class="zh" lang="zh-Hant">' + esc(d[3]) + '</p><p class="def" lang="en">' + esc(d[4]) + '</p>', d[0]);
+    sheet('<h4 lang="en">' + esc(d[0]) + '</h4><p class="ipa">/' + esc(d[1]) + '/ ' + esc(d[2]) + '</p>' + (d[3] ? '<p class="zh" lang="zh-Hant">' + esc(d[3]) + '</p>' : '') + '<p class="def" lang="en">' + esc(d[4]) + '</p>', d[0]);
   }
   // Which words of b are not in a, in order (longest common run of words).
   function marked(a, b) {
@@ -128,9 +128,11 @@
   });
 
   // Phone menu and download bar
-  const menu = $('.menu');
-  $$('a', menu).forEach((x) => x.addEventListener('click', () => { menu.open = false; }));
-  document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+  $$('.menu, .langs').forEach((menu) => {
+    $$('a', menu).forEach((x) => x.addEventListener('click', () => { menu.open = false; }));
+    document.addEventListener('click', (e) => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.open) { menu.open = false; $('summary', menu).focus(); } });
+  });
   const dock = $('.dock'), inView = new Set();
   const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? inView.add(e.target) : inView.delete(e.target))); dock.classList.toggle('up', !inView.size); });
   [$('.hero__get'), $('#replay .phone'), $('#end'), $('footer')].forEach((x) => io.observe(x));
