@@ -158,7 +158,6 @@ section { padding: 104px var(--gut); }
 .offline dt { font-weight: 700; }
 .offline dd { color: var(--soft); }
 .offline .off { margin-top: 18px; padding: 20px 24px; border: 0; border-radius: 16px; background: var(--red); color: #fff; font-size: 21px; }
-.offline .off dt { text-decoration: line-through; text-decoration-thickness: 3px; }
 .offline .off dd { color: #fff; font-weight: 700; }
 
 .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 30px 60px; padding-top: 40px; box-sizing: content-box; }
